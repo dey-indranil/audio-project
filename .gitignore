@@ -1,0 +1,24 @@
+# Environments
+venv/
+env/
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Output directories
+output/
+downloads/
+stems/
+
+# Large binaries and model caches
+ffmpeg.exe
+ffprobe.exe
+models/
+*.ckpt
+
+# IDE files
+.vscode/
+.idea/
