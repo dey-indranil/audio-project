@@ -33,6 +33,13 @@ This project is an AI-powered audio separation tool designed to extract high-fid
 3. **FFmpeg Setup:**
    The scripts require `ffmpeg`. You can download the static Windows binaries (`ffmpeg.exe` and `ffprobe.exe`) and place them directly in the root directory of this project.
 
+## Setting Up on a New Machine
+
+To easily move this project to another Windows machine:
+1. **Zip the folder**: You can optionally delete the `venv` folder before zipping to save space, but make sure to include all python files, `requirements.txt`, `setup.bat`, `ffmpeg.exe`, and `ffprobe.exe`.
+2. **Transfer**: Send the zip file to the new machine and extract it.
+3. **Run Setup**: Double-click `setup.bat`. This script will automatically check for Python, create a new virtual environment, and install all required dependencies specific to that machine.
+
 ## Usage
 
 A convenient `run.bat` script is provided to automatically use the virtual environment and include the local `ffmpeg` in your PATH.
