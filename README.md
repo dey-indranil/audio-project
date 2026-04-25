@@ -8,6 +8,7 @@ This project is an AI-powered audio separation tool designed to extract high-fid
 - **Local File Support:** Process any local `.mp3` or `.wav` file.
 - **GPU Accelerated:** Leverages PyTorch with CUDA for fast processing on NVIDIA GPUs.
 - **State-of-the-Art Separation:** Uses the `audio-separator` wrapper around BS-Roformer, currently the best model for separating vocals and accompaniment.
+- **Karaoke Video Output:** Optionally turns a plain text lyrics file into a scrolling lyric video synced from the vocal stem and muxed with the instrumental stem.
 
 ## Prerequisites
 
@@ -54,10 +55,30 @@ A convenient `run.bat` script is provided to automatically use the virtual envir
 .\run.bat "C:\path\to\your\audio_file.mp3"
 ```
 
+### Fast Mode
+Use `--fast` to run the lighter MDX model instead of the high-quality BS-Roformer model:
+```powershell
+.\run.bat "https://www.youtube.com/watch?v=YOUR_VIDEO_ID" --fast
+```
+
+Fast mode is useful for quick previews and works with NVIDIA GPU acceleration when the GPU setup option was selected in `setup.bat`. It is faster, but the separated stems may be slightly lower quality than the default mode.
+
+### Creating a Karaoke Video
+Put one lyric line per line in a `.txt` file, then pass it with `--lyrics-file`:
+```powershell
+.\run.bat "https://www.youtube.com/watch?v=YOUR_VIDEO_ID" --lyrics-file "C:\path\to\lyrics.txt"
+```
+
+You can combine karaoke output with fast mode:
+```powershell
+.\run.bat "https://www.youtube.com/watch?v=YOUR_VIDEO_ID" --fast --lyrics-file "C:\path\to\lyrics.txt"
+```
+
 ## Output
 
 After running the command, you will find your files in the `output/` directory:
 - `output/downloads/` will contain the raw uncompressed audio downloaded from YouTube.
 - `output/stems/` will contain the high-fidelity `Vocals` and `Instrumental` (Music) tracks.
+- `output/videos/` will contain the generated karaoke video when `--lyrics-file` is provided.
 
 *Note: The first time you run the separator, it will automatically download the necessary model weights (~250MB).*

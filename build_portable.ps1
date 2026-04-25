@@ -73,6 +73,7 @@ $FilesToCopy = @(
     "main.py",
     "separator.py",
     "downloader.py",
+    "karaoke.py",
     "run.bat",
     "README.md",
     "ffmpeg.exe",
